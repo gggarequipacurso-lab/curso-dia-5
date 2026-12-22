@@ -1,0 +1,16 @@
+[
+ {"pregunta": "¿Cuánto cuesta el duplicado de tarjeta?", "relevantes": ["tarifario-1", "faq-2"]},
+ {"pregunta": "¿Puedo prepagar mi crédito sin pagar comisión?", "relevantes": ["politica-3"]},
+ {"pregunta": "¿Qué requisitos piden para un crédito?", "relevantes": ["politica-1"]},
+ {"pregunta": "¿Cuál es el monto máximo de un crédito de consumo y a cuántos meses?", "relevantes": ["politica-2"]},
+ {"pregunta": "¿Cuánto cobran por retirar en un cajero de otro banco?", "relevantes": ["tarifario-2"]},
+ {"pregunta": "¿Cuánto cuesta una transferencia interbancaria inmediata?", "relevantes": ["tarifario-3"]},
+ {"pregunta": "¿Qué tasa paga la cuenta CTS y cuánto puedo retirar?", "relevantes": ["ahorro-3"]},
+ {"pregunta": "¿Qué pasa si cancelo un plazo fijo antes de tiempo?", "relevantes": ["ahorro-2"]},
+ {"pregunta": "Perdí mi tarjeta, ¿qué hago?", "relevantes": ["faq-2", "tarifario-1"]},
+ {"pregunta": "¿Qué diferencia hay entre la TEA y la TCEA?", "relevantes": ["faq-4"]},
+ {"pregunta": "¿En cuántos días responden un reclamo?", "relevantes": ["faq-7"]},
+ {"pregunta": "¿Cuánto cuesta una constancia de no adeudo?", "relevantes": ["tarifario-4"]},
+ {"pregunta": "¿Quién aprueba un crédito de S/ 35,000?", "relevantes": ["politica-4"]},
+ {"pregunta": "¿Qué TEA de referencia tiene el crédito MYPE?", "relevantes": ["politica-2"]}
+]

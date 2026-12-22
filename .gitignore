@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+.ipynb_checkpoints/
+# Archivos que generan los ejercicios
+chroma/
+indice_local.json
+operaciones.csv
+agencias.png
+trozos_*.json
+emb_*.npy
+evaluacion_s05.csv
+trazas*.jsonl
+resultados_casos.csv
+*.log
