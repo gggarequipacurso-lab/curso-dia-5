@@ -69,7 +69,7 @@ def evaluar(nombre, reordenado):
 
 titulo("1. El juez y el examen")
 preguntas = json.load(open(rag.DATOS / "preguntas.json", encoding="utf-8"))
-juez = llm_factory(os.environ["LLM_DEPLOYMENT"], client=AsyncOpenAI())
+juez = llm_factory(os.environ["LLM_DEPLOYMENT"], client=AsyncOpenAI(), max_tokens=8192)   # margen para razonar
 faith = Faithfulness(llm=juez)
 print(len(preguntas), "preguntas; trozos en el índice:", rag.indexar())
 
