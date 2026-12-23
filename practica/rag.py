@@ -33,7 +33,10 @@ LLM = os.environ["LLM_DEPLOYMENT"]                        # despliegue de chat, 
 # ---------------------------------------------------------------- 2. La colección (Chroma)
 import chromadb  # noqa: E402
 
-chroma = chromadb.PersistentClient(path=os.getenv("CHROMA_DIR", "./chroma"))
+if os.getenv("CHROMA_HOST"):      # opcional: Chroma en Docker (carpeta chroma_docker/)
+    chroma = chromadb.HttpClient(host=os.environ["CHROMA_HOST"], port=int(os.getenv("CHROMA_PORT", "8001")))
+else:                             # lo normal: el índice en una carpeta de tu portátil
+    chroma = chromadb.PersistentClient(path=os.getenv("CHROMA_DIR", "./chroma"))
 col = chroma.get_or_create_collection(
     "corpus", configuration={"hnsw": {"space": "cosine"}}, embedding_function=None)
 # ---------------------------------------------------------------- fin de la parte 2

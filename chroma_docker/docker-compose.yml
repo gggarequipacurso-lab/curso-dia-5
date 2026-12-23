@@ -1,0 +1,20 @@
+# Chroma como servidor, en Docker. Es OPCIONAL: sin Docker, el curso guarda el índice en la carpeta ./chroma.
+#   Arrancar:  docker compose up -d
+#   Parar:     docker compose down        (los datos se conservan)
+#   Borrar:    docker compose down -v     (borra también los datos)
+name: curso-chroma
+
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9        # la misma versión que el paquete chromadb del curso
+    container_name: curso-chroma
+    ports:
+      - "127.0.0.1:8001:8000"           # solo desde tu equipo; el 8000 queda libre para la API del día 11
+    volumes:
+      - datos_chroma:/data              # el índice se conserva aunque pares el contenedor
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"     # sin estadísticas de uso
+    restart: unless-stopped
+
+volumes:
+  datos_chroma:

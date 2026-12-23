@@ -16,6 +16,7 @@ Hoy construimos un asistente que responde solo con los documentos de la entidad 
 | `practica/lab_s05_evaluacion.py` | Para ampliar: el laboratorio 2 en un programa, explicado paso a paso (precisión, exhaustividad y fidelidad, antes y después de una mejora) |
 | `datos/corpus/` | Los cuatro documentos de la sesión 4 |
 | `datos/preguntas.json` | 14 preguntas con los fragmentos que deberían recuperarse |
+| `chroma_docker/` | **Opcional, si tienes Docker**: `docker-compose.yml` para usar Chroma como servidor. Lee su `README.md` |
 | `version_sin_chroma/` | **La misma sesión sin Chroma**: el índice vectorial es `almacen_local.py`, Python puro, sin instalar nada. Lee su `README.md` |
 | `.env.example` | Las variables que necesita tu `.env`, sin valores |
 | `requirements_ejemplo.txt` | Todas las librerías usadas hasta hoy, con versiones fijadas |
