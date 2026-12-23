@@ -23,9 +23,9 @@ Cada carpeta tiene su `README.md`: para qué sirve, los pasos, qué deberías ve
 | `cuaderno/codigo_sesion05.ipynb` | El código de las diapositivas, listo para ejecutar, y los laboratorios con celdas para resolverlos |
 | `cuaderno/soluciones_sesion05.ipynb` | El mismo cuaderno con los ejercicios resueltos. Míralo después de intentarlo |
 | `practica/lab_s04_corpus.py` | De la sesión 4: genera `trozos_300.json` y `emb_300.npy`. **Ejecútalo primero** |
-| `practica/rag.py` | El asistente completo en un archivo: colección en Chroma, las tres búsquedas, la reordenación y `responder()` con fuentes |
-| `practica/lab_s05_indice.py` | Para ampliar: el laboratorio 1 en un programa, explicado paso a paso (índice, búsquedas y respuestas con cita) |
-| `practica/lab_s05_evaluacion.py` | Para ampliar: el laboratorio 2 en un programa, explicado paso a paso (precisión, exhaustividad y fidelidad, antes y después de una mejora) |
+| `practica/rag.py` | El asistente completo en un archivo: colección en Chroma, búsqueda por significado y `responder()` con fuentes |
+| `practica/lab_s05_indice.py` | Para ampliar: el laboratorio 1 en un programa, explicado paso a paso (índice, búsqueda y respuestas con cita) |
+| `practica/lab_s05_evaluacion.py` | Para ampliar: el laboratorio 2 en un programa, explicado paso a paso (precisión, exhaustividad y fidelidad, antes y después de un cambio) |
 | `datos/corpus/` | Los cuatro documentos de la sesión 4 |
 | `datos/preguntas.json` | 14 preguntas con los fragmentos que deberían recuperarse |
 | `chroma_docker/` | **Opcional, si tienes Docker**: `docker-compose.yml` para usar Chroma como servidor. Lee su `README.md` |
@@ -65,7 +65,7 @@ python -m pip freeze > requirements.txt
 
 Se hace en el cuaderno, con ejercicios cortos que van de menos a más. Cada uno tiene su comprobación: dice ✔ o te da una pista.
 
-1. **Ejecuta y mira:** Las tres búsquedas, con la misma pregunta (5 min)
+1. **Ejecuta y mira:** La misma duda, dicha de dos maneras (5 min)
 2. **Cambia un valor:** Trae menos trozos (4 min)
 3. **Completa los huecos:** Busca solo en el tarifario (5 min)
 4. **Completa los huecos:** Pregunta y cuenta las fuentes (5 min)
@@ -76,7 +76,7 @@ Se hace en el cuaderno, con ejercicios cortos que van de menos a más. Cada uno 
 **Entrega:** Tu cuaderno con las preguntas hechas y sus fuentes, y la carpeta chroma/, con commit local. Es el entregable del bloque 2.
 
 ## Laboratorio 2 (25 min): evaluación con RAGAS y una mejora medida
-**Objetivo:** Poner nota a la búsqueda y comparar dos buscadores con las mismas preguntas
+**Objetivo:** Poner nota a la búsqueda y comparar dos valores de top con las mismas preguntas
 
 Se hace en el cuaderno, con ejercicios cortos que van de menos a más. Cada uno tiene su comprobación: dice ✔ o te da una pista.
 
@@ -85,10 +85,10 @@ Se hace en el cuaderno, con ejercicios cortos que van de menos a más. Cada uno 
 3. **Cambia un valor:** Mira solo el primer trozo (3 min)
 4. **Completa los huecos:** Completa la división (4 min)
 5. **Completa los huecos:** Pon nota a una pregunta del examen (4 min)
-6. **Escríbelo tú:** ¿Mejora la búsqueda híbrida? (5 min)
+6. **Escríbelo tú:** ¿Cuántos trozos conviene traer? (5 min)
 7. **Reto opcional:** Añade una pregunta al examen (8 min)
 
-**Entrega:** Tu cuaderno con los dos números, antes y después, y una frase que diga qué buscador elegirías, con commit local.
+**Entrega:** Tu cuaderno con los dos números, antes y después, y una frase que diga cuántos trozos traerías, con commit local.
 
 ## Para ampliar: los programas completos
 No hacen falta para seguir la sesión: son versiones más largas, para quien quiera ver cómo queda todo junto.

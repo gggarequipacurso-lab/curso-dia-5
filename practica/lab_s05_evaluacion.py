@@ -1,12 +1,12 @@
-"""Sesión 5 · Laboratorio 2: medir el RAG antes y después de una mejora, paso a paso.
+"""Sesión 5 · Laboratorio 2: medir el RAG antes y después de un cambio, paso a paso.
 
 Cómo ejecutarlo (con el .venv activado y tu .env completo):
     python lab_s05_evaluacion.py
 
 Qué hace:
   1. Prepara el juez de RAGAS (fidelidad) y el examen (preguntas.json).
-  2. Mide la búsqueda híbrida: precisión, exhaustividad y fidelidad.
-  3. Mide la misma búsqueda con la reordenación del modelo.
+  2. Mide la búsqueda trayendo 3 trozos: precisión, exhaustividad y fidelidad.
+  3. Mide la misma búsqueda trayendo 5.
   4. Compara las dos en una tabla y la guarda en evaluacion_s05.csv.
 
 Ojo con el juez: con modelos de razonamiento, el despliegue debe llamarse como el modelo
@@ -39,18 +39,18 @@ def precision_recall_at_k(recuperados, relevantes, k):
     return aciertos / k, aciertos / len(relevantes)
 
 
-def evaluar(nombre, reordenado):
-    """Las tres notas medias de una configuración de búsqueda."""
+def evaluar(top):
+    """Las tres notas medias cuando la búsqueda trae «top» trozos."""
     suma_p = 0
     suma_r = 0
     for q in preguntas:                                   # 1) la búsqueda, con las 14 preguntas
-        ids = rag.ids_de(rag.buscar(q["pregunta"], reordenado=reordenado))
-        p, r = precision_recall_at_k(ids, set(q["relevantes"]), 5)
+        ids = rag.ids_de(rag.buscar_vector(q["pregunta"], top))
+        p, r = precision_recall_at_k(ids, set(q["relevantes"]), top)
         suma_p = suma_p + p
         suma_r = suma_r + r
     casos = []
     for q in preguntas[:10]:                              # 2) la respuesta, con 10 (cuota)
-        docs = rag.buscar(q["pregunta"], reordenado=reordenado)
+        docs = rag.buscar_vector(q["pregunta"], top)
         contextos = []
         for d in docs:
             contextos.append(d["contenido"])
@@ -61,9 +61,9 @@ def evaluar(nombre, reordenado):
     suma_f = 0
     for nota in notas:
         suma_f = suma_f + nota.value
-    return {"configuracion": nombre,
-            "precision@5": round(suma_p / len(preguntas), 3),
-            "exhaustividad@5": round(suma_r / len(preguntas), 3),
+    return {"trozos": top,
+            "precision": round(suma_p / len(preguntas), 3),
+            "exhaustividad": round(suma_r / len(preguntas), 3),
             "fidelidad": round(suma_f / len(notas), 3)}
 
 
@@ -73,12 +73,12 @@ juez = llm_factory(os.environ["LLM_DEPLOYMENT"], client=AsyncOpenAI(), max_token
 faith = Faithfulness(llm=juez)
 print(len(preguntas), "preguntas; trozos en el índice:", rag.indexar())
 
-titulo("2. Búsqueda híbrida (la de base)")
-antes = evaluar("híbrida (base)", reordenado=False)
+titulo("2. Traer 3 trozos")
+antes = evaluar(3)
 print(antes)
 
-titulo("3. La misma, con reordenación del modelo (una sola mejora)")
-despues = evaluar("híbrida + reordenación", reordenado=True)
+titulo("3. La misma búsqueda, trayendo 5 (un solo cambio)")
+despues = evaluar(5)
 print(despues)
 
 titulo("4. Antes y después")

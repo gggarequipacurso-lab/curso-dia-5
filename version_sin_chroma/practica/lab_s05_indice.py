@@ -1,11 +1,11 @@
-"""Sesión 5 · Laboratorio 1: índice, las tres búsquedas y el asistente que cita la fuente, paso a paso.
+"""Sesión 5 · Laboratorio 1: índice, búsqueda por significado y el asistente que cita la fuente, paso a paso.
 
 Cómo ejecutarlo (con el .venv activado, tu .env completo y los trozos de la sesión 4 ya generados):
     python lab_s05_indice.py
 
 Qué hace:
   1. Sube los 21 trozos de la sesión 4 al índice.
-  2. Compara las tres búsquedas con tres preguntas.
+  2. Busca por significado con tres preguntas.
   3. Busca solo en el tarifario (con filtro).
   4. Responde cinco preguntas del examen y cuenta cuántas citan la fuente.
   5. Pregunta algo que no está en los documentos.
@@ -25,16 +25,16 @@ def titulo(texto):
 titulo("1. Subir los trozos al índice")
 print("Trozos en la colección:", rag.indexar())
 
-titulo("2. Las tres búsquedas, con las mismas preguntas")
+titulo("2. Buscar por significado")
 for pregunta in ["¿Cuánto cuesta el duplicado de tarjeta?", "¿Puedo prepagar mi crédito?",
                  "¿Qué rinde la CTS?"]:
     print(pregunta)
-    for modo in ["texto", "vector", "hibrido"]:
-        print(f"   {modo:8}", rag.ids_de(rag.buscar(pregunta, modo, top=3)))
+    for d in rag.buscar_vector(pregunta, top=3):
+        print("  ", d["similitud"], d["id"])
 
 titulo("3. Con filtro: solo el tarifario")
 solo_tarifario = {"tipo_documento": "tarifario"}
-docs = rag.buscar_hibrido("¿Cuánto cuesta el duplicado de tarjeta?", filtro=solo_tarifario)
+docs = rag.buscar_vector("¿Cuánto cuesta el duplicado de tarjeta?", filtro=solo_tarifario)
 print(rag.ids_de(docs))
 
 titulo("4. Cinco preguntas del examen, con su fuente")

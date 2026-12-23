@@ -12,7 +12,7 @@
 | Orden | Archivo | Qué hace |
 |---|---|---|
 | 1 | `lab_s04_corpus.py` | Corta los documentos en 21 trozos y calcula sus vectores. **Ejecútalo siempre primero** |
-| 2 | `lab_s05_indice.py` | Llena el índice, compara las tres búsquedas y responde citando la fuente |
+| 2 | `lab_s05_indice.py` | Llena el índice, busca por significado y responde citando la fuente |
 | 3 | `lab_s05_evaluacion.py` | Pone nota al asistente antes y después de una mejora |
 | — | `rag.py` | Las funciones del asistente. **No se ejecuta solo**: lo usan los programas 2 y 3 |
 
@@ -30,7 +30,7 @@ python lab_s05_evaluacion.py
 |---|---|
 | `lab_s04_corpus.py` | `21 trozos` y, más abajo, `Guardados en … trozos_300.json y emb_300.npy` |
 | `lab_s05_indice.py` | `Trozos en la colección: 21` y respuestas con su fuente entre corchetes |
-| `lab_s05_evaluacion.py` | Una tabla con dos filas: la búsqueda de base y la mejorada. Es el que más tarda: hace muchas llamadas al modelo |
+| `lab_s05_evaluacion.py` | Una tabla con dos filas: trayendo 3 trozos y trayendo 5. Es el que más tarda: hace muchas llamadas al modelo |
 
 ## Qué archivos se crean
 | Archivo | Dónde |
