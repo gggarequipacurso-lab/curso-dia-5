@@ -4,6 +4,18 @@ Programa **Desarrollo de Agentes de IA y Automatización Inteligente** · Caja A
 
 Hoy construimos un asistente que responde solo con los documentos de la entidad y cita la fuente, y medimos si de verdad funciona.
 
+## ¿Qué parte uso?
+
+| Si quieres… | Usa | ¿Hace falta? |
+|---|---|---|
+| **Seguir la clase y hacer los ejercicios** | [`cuaderno/`](cuaderno/) | **Sí, empieza aquí** |
+| Ver los programas completos, en la terminal | [`practica/`](practica/) | No, es para ampliar |
+| Leer los documentos que consulta el asistente | [`datos/`](datos/) | Ya está lista: no hay que tocarla |
+| Hacer la clase **sin instalar Chroma** | [`version_sin_chroma/`](version_sin_chroma/) | Solo si Chroma no se instala, o por curiosidad |
+| Usar Chroma como servidor, **con Docker** | [`chroma_docker/`](chroma_docker/) | Solo si ya tienes Docker |
+
+Cada carpeta tiene su `README.md`: para qué sirve, los pasos, qué deberías ver y qué hacer si falla.
+
 ## Qué hay en este repositorio
 
 | Archivo | Qué es |

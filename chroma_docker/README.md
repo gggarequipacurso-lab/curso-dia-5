@@ -1,44 +1,58 @@
-# Chroma en Docker (opcional)
+# `chroma_docker/` · Chroma como servidor, con Docker
 
-**No hace falta para el curso.** Sin Docker, el índice se guarda en la carpeta `chroma/` de tu portátil y todo funciona igual.
-Úsalo si ya tienes Docker y quieres ver Chroma como en una empresa: un servidor aparte al que se conecta tu programa.
+**Opcional.** Cambia el lugar donde se guarda el índice: en vez de una carpeta de tu portátil, un servidor aparte, como en una empresa.
 
-## 1 · Arrancar el servidor
-En una terminal, dentro de esta carpeta:
+| | |
+|---|---|
+| **¿La necesito?** | No. Solo si ya tienes Docker y quieres probarlo |
+| **¿Qué cambia?** | Dos líneas de tu `.env`. El cuaderno y los programas son los mismos |
+| **¿Qué necesito?** | Docker funcionando, y el paquete `chromadb` del día 5 instalado en tu `.venv` |
+
+## Archivos
+| Archivo | Para qué |
+|---|---|
+| `docker-compose.yml` | La receta del servidor: versión 1.5.9 de Chroma, puerto 8001 y dónde se guardan los datos |
+
+## Pasos
+**1 · Arranca el servidor.** En una terminal, dentro de esta carpeta:
 ```
 docker compose up -d
-docker compose ps
 ```
-Compruébalo en el navegador: http://localhost:8001/api/v2/heartbeat debe devolver un número.
+> **¿Tu Docker está dentro de WSL?** Usa la terminal de Ubuntu. Tu disco `C:` está en `/mnt/c`. **Deja esa terminal abierta**: si WSL se apaga, el servidor también.
 
-**¿Docker está dentro de WSL?** Abre la terminal de Ubuntu, entra en esta carpeta (tu disco `C:` está en `/mnt/c`) y ejecuta lo mismo.
-Deja esa terminal abierta: si WSL se apaga, el servidor también. Windows llega a él por `localhost`.
+**2 · Comprueba que responde.** Abre en el navegador http://localhost:8001/api/v2/heartbeat. Debe salir un número.
 
-## 2 · Decírselo a tu código
-Añade dos líneas a tu `.env`:
+**3 · Añade estas dos líneas a tu `.env`:**
 ```
 CHROMA_HOST=localhost
 CHROMA_PORT=8001
 ```
-Reinicia el kernel y ejecuta el cuaderno desde el principio. Debajo de «Crear la colección» saldrá `Usando el Chroma de Docker`.
-Los programas de `practica/` también leen esas dos líneas.
 
-Para volver a la carpeta local, borra las dos líneas y reinicia el kernel. **No cambia nada más del código.**
+**4 · Reinicia el kernel** y ejecuta `cuaderno/codigo_sesion05.ipynb` desde el principio. Los programas de `practica/` también leen esas líneas.
 
-El índice del servidor empieza vacío: se llena al ejecutar la celda «Subir los fragmentos con su vector» o `python lab_s05_indice.py`.
+## Qué deberías ver
+Debajo de «Crear la colección», en el cuaderno:
 
-## 3 · Parar
-| Orden | Qué hace |
+| Sale | Quiere decir |
 |---|---|
-| `docker compose stop` | Lo para; con `docker compose start` vuelve |
-| `docker compose down` | Quita el contenedor y **conserva** los datos |
-| `docker compose down -v` | Quita el contenedor y **borra** los datos |
+| `Usando el Chroma de Docker: corpus 0` | Correcto: usas el servidor. Empieza vacío y se llena en la celda siguiente |
+| `Usando el índice de tu carpeta ./chroma` | No ha leído las dos líneas: revisa el `.env` y reinicia el kernel |
+
+## Volver a la carpeta local
+Borra las dos líneas del `.env` y reinicia el kernel.
+
+## Parar el servidor
+| Orden | Qué hace con tus datos |
+|---|---|
+| `docker compose stop` | Los conserva. Vuelve con `docker compose start` |
+| `docker compose down` | Los conserva. Vuelve con `docker compose up -d` |
+| `docker compose down -v` | **Los borra** |
 
 ## Si algo falla
 | Síntoma | Arreglo |
 |---|---|
-| `Could not connect to a Chroma server` | El servidor no está arrancado (`docker compose ps`), o WSL se ha apagado |
-| `port is already allocated` | Otro programa usa el 8001: cambia el primer número en `docker-compose.yml` (por ejemplo `127.0.0.1:8002:8000`) y pon ese puerto en `CHROMA_PORT` |
-| Error de dimensión de los vectores | El índice se creó con otro modelo de embeddings: `docker compose down -v`, vuelve a arrancar e indexa otra vez |
+| `Could not connect to a Chroma server` | El servidor está parado. Mira `docker compose ps` y arráncalo. Si usas WSL, abre su terminal |
+| `port is already allocated` | Otro programa usa el 8001. En `docker-compose.yml` pon `127.0.0.1:8002:8000` y en el `.env`, `CHROMA_PORT=8002` |
+| Error de dimensión de los vectores | Cambiaste de modelo de embeddings. `docker compose down -v`, `docker compose up -d`, borra `trozos_300.json` y `emb_300.npy`, y ejecuta desde el principio |
 
-El servidor no tiene contraseña. Solo escucha en tu equipo (`127.0.0.1`): no lo abras a la red.
+El servidor no tiene contraseña y solo escucha en tu equipo. No lo abras a la red.
