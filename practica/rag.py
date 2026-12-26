@@ -85,7 +85,9 @@ def buscar_vector(pregunta, top=5, filtro=None):
 # ---------------------------------------------------------------- 5. Responder citando la fuente
 INSTRUCCIONES = ("Responde SOLO con el contexto. Después de cada dato, pon su fuente entre "
                  "corchetes, tal como aparece en el contexto, por ejemplo "
-                 "[tarifario.md §Tarjeta de débito]. Si no está en el contexto, di que no lo sabes.")
+                 "[tarifario.md §Tarjeta de débito]. Comprueba que el contexto habla del mismo "
+                 "producto que la pregunta: una tarjeta de crédito no es un crédito. Si la "
+                 "respuesta no está en el contexto, contesta solo «No lo sé», sin citar nada.")
 
 
 def generar(pregunta, docs):
